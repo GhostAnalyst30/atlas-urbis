@@ -1,0 +1,107 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "zone_centro_historico",
+        "name": "Centro Histórico"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -75.555,
+              10.428
+            ],
+            [
+              -75.54,
+              10.428
+            ],
+            [
+              -75.54,
+              10.415
+            ],
+            [
+              -75.555,
+              10.415
+            ],
+            [
+              -75.555,
+              10.428
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "zone_bocagrande",
+        "name": "Bocagrande"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -75.562,
+              10.405
+            ],
+            [
+              -75.548,
+              10.405
+            ],
+            [
+              -75.548,
+              10.392
+            ],
+            [
+              -75.562,
+              10.392
+            ],
+            [
+              -75.562,
+              10.405
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "zone_getsemani",
+        "name": "Getsemaní"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -75.552,
+              10.422
+            ],
+            [
+              -75.544,
+              10.422
+            ],
+            [
+              -75.544,
+              10.416
+            ],
+            [
+              -75.552,
+              10.416
+            ],
+            [
+              -75.552,
+              10.422
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

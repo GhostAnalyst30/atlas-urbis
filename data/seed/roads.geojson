@@ -1,0 +1,165 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "road_pedro_heredia_01",
+        "name": "Av. Pedro de Heredia",
+        "highway": "primary",
+        "lanes": 4
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -75.542,
+            10.4235
+          ],
+          [
+            -75.538,
+            10.418
+          ],
+          [
+            -75.534,
+            10.412
+          ],
+          [
+            -75.528,
+            10.405
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "road_santander_01",
+        "name": "Av. Santander",
+        "highway": "primary",
+        "lanes": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -75.551,
+            10.425
+          ],
+          [
+            -75.545,
+            10.42
+          ],
+          [
+            -75.538,
+            10.415
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "road_bocagrande_01",
+        "name": "Av. San Martín (Bocagrande)",
+        "highway": "secondary",
+        "lanes": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -75.557,
+            10.401
+          ],
+          [
+            -75.553,
+            10.398
+          ],
+          [
+            -75.549,
+            10.395
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "road_malecon_01",
+        "name": "Malecón de Bocagrande",
+        "highway": "tertiary",
+        "lanes": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -75.559,
+            10.4025
+          ],
+          [
+            -75.555,
+            10.3995
+          ],
+          [
+            -75.551,
+            10.3965
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "road_media_luna_01",
+        "name": "Media Luna (Centro)",
+        "highway": "tertiary",
+        "lanes": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -75.5495,
+            10.423
+          ],
+          [
+            -75.547,
+            10.421
+          ],
+          [
+            -75.5445,
+            10.419
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "road_espiritu_santo_01",
+        "name": "Calle del Espíritu Santo",
+        "highway": "residential",
+        "lanes": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -75.548,
+            10.4245
+          ],
+          [
+            -75.5465,
+            10.4225
+          ],
+          [
+            -75.545,
+            10.4205
+          ]
+        ]
+      }
+    }
+  ]
+}

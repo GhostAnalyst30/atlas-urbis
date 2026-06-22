@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas-urbis.dev/schemas/impact-report.json",
+  "title": "ImpactReport",
+  "type": "object",
+  "required": [
+    "scenario_instance_id",
+    "calibration_status",
+    "temporal",
+    "metrics",
+    "geojson_layers",
+    "affected_zones",
+    "warnings"
+  ],
+  "properties": {
+    "scenario_instance_id": { "type": "string", "format": "uuid" },
+    "calibration_status": {
+      "type": "string",
+      "enum": ["uncalibrated", "partial", "calibrated"]
+    },
+    "temporal": { "$ref": "temporal-scope.json" },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": { "$ref": "metric-value.json" }
+    },
+    "geojson_layers": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "affected_zones": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "narrative_context": { "type": "object" },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

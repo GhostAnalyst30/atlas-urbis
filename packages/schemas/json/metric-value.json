@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas-urbis.dev/schemas/metric-value.json",
+  "title": "MetricValue",
+  "type": "object",
+  "required": ["value", "unit", "display", "confidence", "range", "provenance", "dimension"],
+  "properties": {
+    "value": { "type": "number" },
+    "unit": {
+      "type": "string",
+      "enum": ["ratio", "minutes", "count", "db", "index"]
+    },
+    "display": { "type": "string" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "range": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "provenance": {
+      "type": "string",
+      "enum": ["observed", "estimated", "learned", "admin_verified"]
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "dimension": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas-urbis.dev/schemas/scenario-plan.json",
+  "title": "ScenarioPlan",
+  "type": "object",
+  "required": ["id", "temporal", "modules", "active_dimensions", "calibration_status"],
+  "properties": {
+    "id": { "type": "string" },
+    "template_id": { "type": ["string", "null"] },
+    "temporal": { "$ref": "temporal-scope.json" },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["module", "action", "params"],
+        "properties": {
+          "module": { "type": "string" },
+          "action": { "type": "string" },
+          "params": { "type": "object" }
+        }
+      }
+    },
+    "active_dimensions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "calibration_status": {
+      "type": "string",
+      "enum": ["uncalibrated", "partial", "calibrated"]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: atlas-urbis-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -e .
+    startCommand: uvicorn atlas_api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: USE_GEOJSON_FALLBACK
+        value: "true"
+      - key: API_CORS_ORIGINS
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11"

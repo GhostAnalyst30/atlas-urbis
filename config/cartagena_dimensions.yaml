@@ -1,0 +1,15 @@
+# Dimensiones activables — Cartagena núcleo (PLAN_3 §4.5)
+city: cartagena
+crs: EPSG:9377
+
+active_dimensions:
+  - mobility
+  - infrastructure
+  - tourism
+
+gates:
+  economy:
+    requires_backtest_scenarios: 3
+    error_threshold_pct: 20
+  environment:
+    requires_real_events: 2

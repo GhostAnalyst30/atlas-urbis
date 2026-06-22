@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bld_torre_bocagrande",
+        "name": "Torre Bocagrande",
+        "height_m": 45
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.554,
+          10.399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bld_convention",
+        "name": "Centro de Convenciones",
+        "height_m": 28
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.552,
+          10.401
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bld_clock_tower",
+        "name": "Torre del Reloj",
+        "height_m": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.549,
+          10.422
+        ]
+      }
+    }
+  ]
+}
