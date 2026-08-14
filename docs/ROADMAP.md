@@ -24,7 +24,7 @@
 | Hito | Semana | Entregable | Estado |
 |------|--------|------------|--------|
 | **M0** | 2 | Gemelo 3D + grafo vial + schemas | [x] |
-| **M1** | 6 | Cierre vial + `MetricValue` + congestión en mapa | [ ] |
+| **M1** | 6 | Cierre vial + `MetricValue` + congestión en mapa | [x] |
 | **M2** | 10 | Calibration Lab: **5** casos replay + error documentado | [ ] |
 | **M3** | 12 | Chat α + criterios §11 primer slice | [ ] |
 | **M4** | 16 | Evento costa + construcción simple (sin agentes) | [ ] |
@@ -97,7 +97,7 @@ atlas-urbis/
 
 ### 2.1 Datos espaciales — 🔴
 
-- [ ] ETL OSM Cartagena → PostGIS (`roads`, `buildings`, `zones`, `pois`) *(stub; M0 usa GeoJSON seed — ADR-006)*
+- [x] ETL OSM Cartagena → PostGIS (`roads`, `buildings`, `zones`, `pois`) *(GeoJSON seed sigue siendo CI / demo — ADR-006)*
 - [x] Pipeline reproducible en `data/pipelines/`
 - [x] CRS EPSG:9377 documentado
 - [x] Grafo vial NetworkX/OSMnx materializado (nodos + aristas)
@@ -105,11 +105,11 @@ atlas-urbis/
 ### 2.2 Visor 3D (`apps/web`) — 🔴
 
 - [x] React + TypeScript + Vite scaffold
-- [x] CesiumJS con terreno Cartagena
+- [x] MapLibre 2D (Carto/OSM) + CesiumJS 3D opcional
 - [x] Capas: vías, edificios, zonas, POIs (toggle)
-- [x] Selección de vía → tooltip con metadatos (nombre, tipo, carriles)
-- [x] Cámara inicial: 10.3910° N, 75.5144° W
-- [x] ⚪ UI mínima legible (sin design system completo)
+- [x] Selección de vía → metadatos (nombre, tipo, carriles)
+- [x] Cámara inicial: Centro Histórico 10.423° N, 75.548° W
+- [x] ⚪ UI mínima legible (paneles flotantes post-M1)
 
 ### 2.3 API base (`apps/api`) — 🔴
 
@@ -140,32 +140,32 @@ ScenarioPlan → SimulationModules → ImpactReport
 
 #### MobilityModule (solo cierre primero)
 
-- [ ] `close_road`: cierre arista(s), recalcular congestión y rutas alternativas
-- [ ] `open_road`: reapertura
-- [ ] Propagación **determinista** por corredores del grafo (zonas afectadas, sin agentes)
-- [ ] Tests: cierre vía principal → congestión en alternativas conocidas
+- [x] `close_road`: cierre arista(s), recalcular congestión y rutas alternativas
+- [x] `open_road`: reapertura
+- [x] Propagación **determinista** por corredores del grafo (zonas afectadas, sin agentes)
+- [x] Tests: cierre vía principal → congestión en alternativas conocidas
 
 #### ScenarioOrchestrator (mínimo)
 
-- [ ] `ScenarioPlan` → validación → `MobilityModule` → `ImpactReport`
-- [ ] `TemporalScope` aplicado: pico instantáneo para duración ≤ 2 h
-- [ ] Rechazo API: `duration.unit: years` si `calibration_status != calibrated`
+- [x] `ScenarioPlan` → validación → `MobilityModule` → `ImpactReport`
+- [x] `TemporalScope` aplicado: pico instantáneo para duración ≤ 2 h
+- [x] Rechazo API: `duration.unit: years` si `calibration_status != calibrated`
 
 #### ImpactReport + API
 
-- [ ] Métricas con `MetricValue` completo (value, confidence, range, provenance, assumptions)
-- [ ] `geojson_layers` para congestión
-- [ ] `warnings` si no calibrado
-- [ ] `POST /simulate` + `GET /simulate/{id}`
+- [x] Métricas con `MetricValue` completo (value, confidence, range, provenance, assumptions)
+- [x] `geojson_layers` para congestión
+- [x] `warnings` si no calibrado
+- [x] `POST /simulate` + `GET /simulate/{id}`
 
 #### Frontend impacto (M1 mínimo) — 🔴
 
-- [ ] Panel lateral: tarjetas con valor + barra confianza + badge provenance
-- [ ] Rango visible ("Entre +12% y +24%")
-- [ ] Banner calibración si `calibration_status != calibrated`
-- [ ] Deck.gl: segmentos coloreados por congestión
-- [ ] Toggle **modo demo / modo institucional** en UI store
-- [ ] Modo institucional: ocultar métricas con `confidence < 0.6` o `estimated` sin rango
+- [x] Panel lateral: tarjetas con valor + barra confianza + badge provenance
+- [x] Rango visible ("Entre +12% y +24%")
+- [x] Banner calibración si `calibration_status != calibrated`
+- [x] Capa MapLibre/Cesium: segmentos coloreados por congestión
+- [x] Toggle **modo demo / modo institucional** en UI store
+- [x] Modo institucional: ocultar métricas con `confidence < 0.6` o `estimated` sin rango
 - [ ] ⚪ Heatmap por zona, animaciones, timeline slider → post-M1 (§12)
 
 ---
@@ -398,7 +398,7 @@ Solo dimensiones activas iniciales: `mobility`, `infrastructure`, `tourism` (dem
 
 ### Stack frontend (referencia)
 
-React 18, Vite, CesiumJS, Deck.gl, Plotly, Zustand, TanStack Query, Tailwind v4.  
+React 18, Vite, MapLibre GL, CesiumJS, Zustand, TanStack Query.  
 ⚪ Framer Motion — solo post-M1.
 
 ```

@@ -12,8 +12,8 @@ class Settings(BaseSettings):
     api_cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     city_slug: str = "cartagena"
     city_crs: str = "EPSG:9377"
-    city_center_lat: float = 10.3910
-    city_center_lon: float = -75.5144
+    city_center_lat: float = 10.423
+    city_center_lon: float = -75.548
 
     @property
     def cors_origins(self) -> list[str]:

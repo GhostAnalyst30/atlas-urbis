@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from atlas_api.config import settings
 from atlas_api.geo_repository import data_source_info
 from atlas_api.routes.geo import router as geo_router
+from atlas_api.routes.simulate import router as simulate_router
 from atlas_geo.graph import graph_stats
 
 app = FastAPI(
@@ -23,6 +24,7 @@ app.add_middleware(
 )
 
 app.include_router(geo_router)
+app.include_router(simulate_router)
 
 
 @app.get("/health")

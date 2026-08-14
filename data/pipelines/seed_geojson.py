@@ -21,7 +21,7 @@ ROADS = [
             [-75.5420, 10.4235],
             [-75.5380, 10.4180],
             [-75.5340, 10.4120],
-            [-75.5280, 10.4050],
+            [-75.5380, 10.4150],
         ],
     },
     {
@@ -117,10 +117,20 @@ ZONES = [
     },
 ]
 
+def _square(lon: float, lat: float, d: float = 0.00018) -> list[list[list[float]]]:
+    return [[
+        [lon - d, lat - d],
+        [lon + d, lat - d],
+        [lon + d, lat + d],
+        [lon - d, lat + d],
+        [lon - d, lat - d],
+    ]]
+
+
 BUILDINGS = [
-    {"id": "bld_torre_bocagrande", "name": "Torre Bocagrande", "height_m": 45, "point": [-75.554, 10.399]},
-    {"id": "bld_convention", "name": "Centro de Convenciones", "height_m": 28, "point": [-75.552, 10.401]},
-    {"id": "bld_clock_tower", "name": "Torre del Reloj", "height_m": 12, "point": [-75.549, 10.422]},
+    {"id": "bld_torre_bocagrande", "name": "Torre Bocagrande", "height_m": 45, "polygon": _square(-75.554, 10.399)},
+    {"id": "bld_convention", "name": "Centro de Convenciones", "height_m": 28, "polygon": _square(-75.552, 10.401, 0.00025)},
+    {"id": "bld_clock_tower", "name": "Torre del Reloj", "height_m": 12, "polygon": _square(-75.549, 10.422, 0.00012)},
 ]
 
 POIS = [
@@ -174,7 +184,7 @@ def buildings_fc() -> dict:
                     "name": b["name"],
                     "height_m": b["height_m"],
                 },
-                "geometry": {"type": "Point", "coordinates": b["point"]},
+                "geometry": {"type": "Polygon", "coordinates": b["polygon"]},
             }
             for b in BUILDINGS
         ],

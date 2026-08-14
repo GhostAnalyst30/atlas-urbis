@@ -1,7 +1,21 @@
-"""Stubs gated — Capa 3+."""
+from atlas_simulation.mobility import (
+    MobilityState,
+    affected_zones,
+    close_road,
+    compute_congestion,
+    congestion_geojson_layer,
+    open_road,
+    primary_delta_metrics,
+)
+from atlas_simulation.orchestrator import run_scenario
 
-class AgentOrchestrator:
-    """Interface stub; implementación solo tras gate Capa 3."""
-
-    async def propagate(self, primary_effects: dict) -> dict:
-        raise NotImplementedError("AgentOrchestrator gated — ver PLAN_3 §5 Capa 3")
+__all__ = [
+    "MobilityState",
+    "affected_zones",
+    "close_road",
+    "compute_congestion",
+    "congestion_geojson_layer",
+    "open_road",
+    "primary_delta_metrics",
+    "run_scenario",
+]

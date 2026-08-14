@@ -13,10 +13,11 @@ const LAYER_LABELS: Record<LayerId, string> = {
 export function LayerPanel() {
   const { visibleLayers, toggleLayer } = useMapStore();
   const { data: layersMeta } = useQuery({ queryKey: ["layers"], queryFn: api.layers });
+  const { data: graph } = useQuery({ queryKey: ["graph-stats"], queryFn: api.graphStats });
 
   return (
-    <aside className="panel">
-      <div className="panel-header crosshair-label">[ CAPAS ]</div>
+    <aside className="panel panel-left">
+      <div className="panel-header">Capas</div>
       <div className="panel-body">
         <div className="layer-toggle">
           {(Object.keys(LAYER_LABELS) as LayerId[]).map((id) => (
@@ -32,17 +33,15 @@ export function LayerPanel() {
         </div>
         <hr className="divider" />
         <p className="empty-state">
-          CRS: {layersMeta?.meta.crs ?? "EPSG:9377"}
+          CRS {layersMeta?.meta.crs ?? "EPSG:9377"}
           <br />
-          Modo: {layersMeta?.meta.mode ?? "—"}
+          {layersMeta?.meta.tiles ? "Tiles vectoriales PostGIS" : "Seed GeoJSON"}
           <br />
-          Ciudad: {layersMeta?.meta.city ?? "cartagena"}
+          {layersMeta?.meta.city ?? "cartagena"}
         </p>
         <hr className="divider" />
         <p className="empty-state">
-          Grafo: {layersMeta?.meta.mode ?? "—"}
-          <br />
-          Nodos/aristas: consulta /api/graph/stats
+          Grafo {graph ? `${graph.nodes} nodos · ${graph.edges} aristas` : "—"}
         </p>
       </div>
     </aside>

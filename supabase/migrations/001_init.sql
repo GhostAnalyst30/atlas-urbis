@@ -2,7 +2,14 @@
 -- Ejecutar en SQL Editor o via supabase db push
 
 CREATE EXTENSION IF NOT EXISTS postgis;
-CREATE EXTENSION IF NOT EXISTS vector;
+DO $$
+BEGIN
+    CREATE EXTENSION IF NOT EXISTS vector;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE NOTICE 'pgvector no disponible — se omite';
+END
+$$;
 
 CREATE TABLE IF NOT EXISTS roads (
     id TEXT PRIMARY KEY,

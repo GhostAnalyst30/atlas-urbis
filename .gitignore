@@ -18,5 +18,8 @@ Thumbs.db
 apps/web/dist/
 *.log
 data/pipelines/cache/
+data/cache/*.graphml
+data/cache/*.xml
+data/cache/*.pbf
 .idea/
 .vscode/

@@ -52,3 +52,9 @@ def test_graph_stats():
     stats = r.json()
     assert stats["nodes"] > 0
     assert stats["edges"] > 0
+
+
+def test_vector_tiles_fallback_no_content():
+    r = client.get("/api/tiles/14/4021/6234.pbf")
+    assert r.status_code == 204
+
