@@ -6,17 +6,35 @@
       "properties": {
         "id": "bld_torre_bocagrande",
         "name": "Torre Bocagrande",
-        "height_m": 45
+        "height_m": 45,
+        "building_type": "comercial"
       },
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[
-          [-75.55418, 10.39882],
-          [-75.55382, 10.39882],
-          [-75.55382, 10.39918],
-          [-75.55418, 10.39918],
-          [-75.55418, 10.39882]
-        ]]
+        "coordinates": [
+          [
+            [
+              -75.55418,
+              10.398819999999999
+            ],
+            [
+              -75.55382,
+              10.398819999999999
+            ],
+            [
+              -75.55382,
+              10.39918
+            ],
+            [
+              -75.55418,
+              10.39918
+            ],
+            [
+              -75.55418,
+              10.398819999999999
+            ]
+          ]
+        ]
       }
     },
     {
@@ -24,17 +42,35 @@
       "properties": {
         "id": "bld_convention",
         "name": "Centro de Convenciones",
-        "height_m": 28
+        "height_m": 28,
+        "building_type": "turístico"
       },
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[
-          [-75.55225, 10.40075],
-          [-75.55175, 10.40075],
-          [-75.55175, 10.40125],
-          [-75.55225, 10.40125],
-          [-75.55225, 10.40075]
-        ]]
+        "coordinates": [
+          [
+            [
+              -75.55225,
+              10.40075
+            ],
+            [
+              -75.55175000000001,
+              10.40075
+            ],
+            [
+              -75.55175000000001,
+              10.40125
+            ],
+            [
+              -75.55225,
+              10.40125
+            ],
+            [
+              -75.55225,
+              10.40075
+            ]
+          ]
+        ]
       }
     },
     {
@@ -42,17 +78,215 @@
       "properties": {
         "id": "bld_clock_tower",
         "name": "Torre del Reloj",
-        "height_m": 12
+        "height_m": 12,
+        "building_type": "institucional"
       },
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[
-          [-75.54912, 10.42188],
-          [-75.54888, 10.42188],
-          [-75.54888, 10.42212],
-          [-75.54912, 10.42212],
-          [-75.54912, 10.42188]
-        ]]
+        "coordinates": [
+          [
+            [
+              -75.54912,
+              10.42188
+            ],
+            [
+              -75.54888000000001,
+              10.42188
+            ],
+            [
+              -75.54888000000001,
+              10.422120000000001
+            ],
+            [
+              -75.54912,
+              10.422120000000001
+            ],
+            [
+              -75.54912,
+              10.42188
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bld_hospital_naval",
+        "name": "Hospital Naval",
+        "height_m": 18,
+        "building_type": "hospital"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -75.54122,
+              10.41978
+            ],
+            [
+              -75.54078,
+              10.41978
+            ],
+            [
+              -75.54078,
+              10.42022
+            ],
+            [
+              -75.54122,
+              10.42022
+            ],
+            [
+              -75.54122,
+              10.41978
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bld_universidad",
+        "name": "Campus universitario",
+        "height_m": 16,
+        "building_type": "educativo"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -75.54620000000001,
+              10.418800000000001
+            ],
+            [
+              -75.5458,
+              10.418800000000001
+            ],
+            [
+              -75.5458,
+              10.4192
+            ],
+            [
+              -75.54620000000001,
+              10.4192
+            ],
+            [
+              -75.54620000000001,
+              10.418800000000001
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bld_residencial_getsemani",
+        "name": "Manzana Getsemaní",
+        "height_m": 10,
+        "building_type": "residencial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -75.54816,
+              10.41784
+            ],
+            [
+              -75.54784000000001,
+              10.41784
+            ],
+            [
+              -75.54784000000001,
+              10.418159999999999
+            ],
+            [
+              -75.54816,
+              10.418159999999999
+            ],
+            [
+              -75.54816,
+              10.41784
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bld_muelle",
+        "name": "Bodega portuaria",
+        "height_m": 14,
+        "building_type": "industrial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -75.53728000000001,
+              10.40872
+            ],
+            [
+              -75.53672,
+              10.40872
+            ],
+            [
+              -75.53672,
+              10.40928
+            ],
+            [
+              -75.53728000000001,
+              10.40928
+            ],
+            [
+              -75.53728000000001,
+              10.40872
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bld_hotel_caribe",
+        "name": "Hotel Caribe",
+        "height_m": 32,
+        "building_type": "turístico"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -75.5562,
+              10.3998
+            ],
+            [
+              -75.55579999999999,
+              10.3998
+            ],
+            [
+              -75.55579999999999,
+              10.4002
+            ],
+            [
+              -75.5562,
+              10.4002
+            ],
+            [
+              -75.5562,
+              10.3998
+            ]
+          ]
+        ]
       }
     }
   ]

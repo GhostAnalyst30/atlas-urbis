@@ -1,0 +1,42 @@
+slug: cartagena
+name: Cartagena de Indias
+country: CO
+status: active
+crs: EPSG:9377
+center:
+  lat: 10.423
+  lon: -75.548
+zoom: 14.2
+pitch: 54
+height: 2200
+bbox:
+  min_lon: -75.57
+  min_lat: 10.38
+  max_lon: -75.50
+  max_lat: 10.44
+locale: es-CO
+osm_place: "Cartagena, Bolívar, Colombia"
+seed_dir: data/cities/cartagena
+graphml_path: data/cache/cartagena_drive.graphml
+active_dimensions:
+  - mobility
+  - infrastructure
+  - tourism
+sira:
+  synthetic_profile: coastal_tourism
+  cameras:
+    - id: cam_bocagrande_01
+      name: Av. San Martín
+      road_id: road_bocagrande_01
+      lon: -75.553
+      lat: 10.398
+    - id: cam_pedro_01
+      name: Pedro de Heredia
+      road_id: road_pedro_heredia_01
+      lon: -75.538
+      lat: 10.418
+    - id: cam_centro_01
+      name: Media Luna
+      road_id: road_media_luna_01
+      lon: -75.547
+      lat: 10.421

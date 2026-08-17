@@ -1,33 +1,47 @@
 import { create } from "zustand";
-import { CARTAGENA_BOUNDS } from "@/lib/cartagena";
-import type { BBox, GeoFeature, LayerId, RoadProperties, ViewMode } from "@/types/geo";
+import type { BBox, LayerId, Selection, ViewMode } from "@/types/geo";
+
+const DEFAULT_LAYERS: Record<LayerId, boolean> = {
+  buildings: true,
+  roads: true,
+  signals: true,
+  vehicles: true,
+  traffic: true,
+  transit: false,
+  cameras: true,
+  drones: false,
+  sensors: false,
+  risk: false,
+  zones: false,
+  pois: false,
+};
 
 interface MapStore {
   viewMode: ViewMode;
   visibleLayers: Record<LayerId, boolean>;
-  selectedRoad: GeoFeature<RoadProperties> | null;
+  selection: Selection | null;
   bbox: BBox;
   setViewMode: (mode: ViewMode) => void;
   toggleLayer: (id: LayerId) => void;
-  setSelectedRoad: (road: GeoFeature<RoadProperties> | null) => void;
+  setSelection: (sel: Selection | null) => void;
   setBbox: (bbox: BBox) => void;
 }
 
 export const useMapStore = create<MapStore>((set) => ({
-  viewMode: "2d",
-  visibleLayers: {
-    roads: true,
-    buildings: true,
-    zones: true,
-    pois: false,
-  },
-  selectedRoad: null,
-  bbox: CARTAGENA_BOUNDS,
+  viewMode: "3d",
+  visibleLayers: DEFAULT_LAYERS,
+  selection: null,
+  bbox: { minLon: -75.57, minLat: 10.38, maxLon: -75.5, maxLat: 10.44 },
   setViewMode: (viewMode) => set({ viewMode }),
   toggleLayer: (id) =>
     set((s) => ({
       visibleLayers: { ...s.visibleLayers, [id]: !s.visibleLayers[id] },
     })),
-  setSelectedRoad: (road) => set({ selectedRoad: road }),
+  setSelection: (selection) => set({ selection }),
   setBbox: (bbox) => set({ bbox }),
 }));
+
+/** @deprecated use selection */
+export const selectedRoadAlias = {
+  get: () => useMapStore.getState().selection,
+};

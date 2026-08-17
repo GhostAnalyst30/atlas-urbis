@@ -1,8 +1,7 @@
 """Tests API — Capa 1."""
 
-from fastapi.testclient import TestClient
-
 from atlas_api.main import app
+from fastapi.testclient import TestClient
 
 client = TestClient(app)
 
@@ -43,7 +42,7 @@ def test_zones():
 def test_layers():
     r = client.get("/api/layers")
     assert r.status_code == 200
-    assert len(r.json()["layers"]) == 4
+    assert len(r.json()["layers"]) >= 4
 
 
 def test_graph_stats():

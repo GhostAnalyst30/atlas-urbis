@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from shapely.geometry import LineString, Point, shape
 from shapely import wkt as shapely_wkt
+from shapely.geometry import LineString, Point, shape
 
 from atlas_geo.graph import edge_data, iter_edges, load_road_graph
-from atlas_geo.store import get_road_by_id, get_zones_collection, _load_geojson
+from atlas_geo.store import _load_geojson, get_road_by_id, get_zones_collection
 
 
 @lru_cache
@@ -37,10 +37,11 @@ def get_road_feature(road_id: str) -> dict | None:
         if wkt:
             try:
                 geom = shapely_wkt.loads(wkt)
+            except (ValueError, TypeError):
+                geom = None
+            if geom is not None:
                 coords_acc.extend(list(geom.coords))
                 continue
-            except Exception:
-                pass
         nu, nv = G.nodes[u], G.nodes[v]
         coords_acc.append((float(nu.get("x") or nu.get("lon")), float(nu.get("y") or nu.get("lat"))))
         coords_acc.append((float(nv.get("x") or nv.get("lon")), float(nv.get("y") or nv.get("lat"))))
@@ -78,7 +79,7 @@ def zones_for_point(lon: float, lat: float) -> list[str]:
         try:
             if shape(feat["geometry"]).contains(point):
                 hits.append(feat["properties"]["id"])
-        except Exception:
+        except (ValueError, TypeError, KeyError):
             continue
     return hits
 
@@ -96,9 +97,10 @@ def edge_coordinates(G, u, v, data: dict | None = None) -> list[list[float]]:
     if wkt:
         try:
             geom = shapely_wkt.loads(wkt)
+        except (ValueError, TypeError):
+            geom = None
+        if geom is not None:
             return [list(c) for c in geom.coords]
-        except Exception:
-            pass
     nu, nv = G.nodes[u], G.nodes[v]
     return [
         [float(nu.get("x") or nu.get("lon")), float(nu.get("y") or nu.get("lat"))],

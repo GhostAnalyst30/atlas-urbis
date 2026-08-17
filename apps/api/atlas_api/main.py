@@ -1,18 +1,21 @@
-"""FastAPI — Atlas Urbis API."""
+"""FastAPI — Atlas Urbis + SIRA."""
 
+from atlas_geo.graph import graph_stats
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from atlas_api.config import settings
 from atlas_api.geo_repository import data_source_info
+from atlas_api.routes.chat import router as chat_router
+from atlas_api.routes.city import router as city_router
 from atlas_api.routes.geo import router as geo_router
 from atlas_api.routes.simulate import router as simulate_router
-from atlas_geo.graph import graph_stats
+from atlas_api.routes.sira import router as sira_router
 
 app = FastAPI(
     title="Atlas Urbis API",
-    description="Motor de simulación urbana — Cartagena-first",
-    version="0.1.0",
+    description="Gemelo digital urbano + SIRA (movilidad)",
+    version="0.2.0",
 )
 
 app.add_middleware(
@@ -25,6 +28,9 @@ app.add_middleware(
 
 app.include_router(geo_router)
 app.include_router(simulate_router)
+app.include_router(city_router)
+app.include_router(sira_router)
+app.include_router(chat_router)
 
 
 @app.get("/health")

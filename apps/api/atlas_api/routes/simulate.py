@@ -1,21 +1,23 @@
-"""Rutas de simulación — Capa 2 M1."""
+"""Rutas de simulación — what-if sobre pulso SIRA."""
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException
+from atlas_schemas.models import ImpactReport, ScenarioPlan
+from atlas_simulation.orchestrator import run_scenario
+from atlas_sira.pulse import build_pulse, congestion_map
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import ValidationError
 
 from atlas_api.simulation_store import get, save
-from atlas_schemas.models import ImpactReport, ScenarioPlan
-from atlas_simulation.orchestrator import run_scenario
 
 router = APIRouter(prefix="/api/simulate", tags=["simulation"])
 
 
 @router.post("", response_model=ImpactReport)
-def create_simulation(plan: ScenarioPlan):
+def create_simulation(plan: ScenarioPlan, at: str | None = Query(default=None)):
     try:
-        report = run_scenario(plan)
+        pulse = build_pulse(at)
+        report = run_scenario(plan, congestion_map(pulse))
     except ValidationError as exc:
         raise HTTPException(status_code=422, detail=exc.errors()) from exc
     except ValueError as exc:

@@ -1,0 +1,27 @@
+# Copia este archivo a {slug}.yaml y añade seed en data/cities/{slug}/
+slug: ciudad
+name: Nombre de la ciudad
+country: CO
+status: coming_soon  # active | coming_soon
+crs: EPSG:4326
+center:
+  lat: 0.0
+  lon: 0.0
+zoom: 13
+pitch: 50
+height: 2500
+bbox:
+  min_lon: 0.0
+  min_lat: 0.0
+  max_lon: 0.0
+  max_lat: 0.0
+locale: es-CO
+osm_place: null
+seed_dir: data/cities/ciudad
+graphml_path: data/cache/ciudad_drive.graphml
+active_dimensions:
+  - mobility
+  - infrastructure
+sira:
+  synthetic_profile: urban
+  cameras: []

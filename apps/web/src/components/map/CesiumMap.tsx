@@ -15,18 +15,18 @@ import {
 import "cesium/Build/Cesium/Widgets/widgets.css";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { CARTAGENA, CARTO_DARK_URL } from "@/lib/cartagena";
+import { CARTO_DARK_URL } from "@/lib/basemap";
 import { congestionColor, useSimulationStore } from "@/stores/simulationStore";
 import { useMapStore } from "@/stores/mapStore";
-import type { GeoFeature, RoadProperties } from "@/types/geo";
+import { useSiraStore } from "@/stores/siraStore";
+import type { GeoFeature } from "@/types/geo";
 import type { CongestionFeature } from "@/types/simulation";
 
-const ROAD_COLOR = Color.fromCssColorString("#60a5fa").withAlpha(0.9);
-const ROAD_SELECTED = Color.fromCssColorString("#22c55e");
-const ZONE_FILL = Color.fromCssColorString("#3b82f6").withAlpha(0.1);
-const ZONE_OUTLINE = Color.fromCssColorString("#3b82f6").withAlpha(0.55);
-const BUILDING_COLOR = Color.fromCssColorString("#64748b").withAlpha(0.85);
-const POI_COLOR = Color.fromCssColorString("#3b82f6");
+const ROAD_COLOR = Color.fromCssColorString("#c9a66b").withAlpha(0.9);
+const ZONE_FILL = Color.fromCssColorString("#c9a66b").withAlpha(0.08);
+const ZONE_OUTLINE = Color.fromCssColorString("#c9a66b").withAlpha(0.45);
+const BUILDING_COLOR = Color.fromCssColorString("#8a7358").withAlpha(0.85);
+const POI_COLOR = Color.fromCssColorString("#3ecfb2");
 
 function hexToColor(hex: string, alpha = 0.95): Color {
   return Color.fromCssColorString(hex).withAlpha(alpha);
@@ -37,9 +37,11 @@ export default function CesiumMap() {
   const viewerRef = useRef<Viewer | null>(null);
   const sourcesRef = useRef<Record<string, GeoJsonDataSource>>({});
   const moveTimer = useRef<number | null>(null);
-  const { visibleLayers, selectedRoad, setSelectedRoad, bbox, setBbox } = useMapStore();
+  const { visibleLayers, setSelection, bbox, setBbox } = useMapStore();
   const impactReport = useSimulationStore((s) => s.impactReport);
+  const pulse = useSiraStore((s) => s.pulse);
   const [ready, setReady] = useState(false);
+  const { data: city } = useQuery({ queryKey: ["city"], queryFn: api.city });
 
   const { data: layersMeta } = useQuery({ queryKey: ["layers"], queryFn: api.layers });
   const useTiles = layersMeta?.meta.tiles === true;
@@ -49,11 +51,7 @@ export default function CesiumMap() {
     queryFn: () => api.roads(useTiles ? bbox : undefined, 16),
     enabled: ready && layersMeta != null,
   });
-  const { data: zones } = useQuery({
-    queryKey: ["zones"],
-    queryFn: api.zones,
-    enabled: ready,
-  });
+  const { data: zones } = useQuery({ queryKey: ["zones"], queryFn: api.zones, enabled: ready });
   const { data: buildings } = useQuery({
     queryKey: ["buildings-3d", useTiles ? bbox : "all"],
     queryFn: () => api.buildings(useTiles ? bbox : undefined, 16),
@@ -66,7 +64,7 @@ export default function CesiumMap() {
   });
 
   useEffect(() => {
-    if (!containerRef.current || viewerRef.current) return;
+    if (!containerRef.current || viewerRef.current || !city) return;
 
     const viewer = new Viewer(containerRef.current, {
       animation: false,
@@ -89,14 +87,14 @@ export default function CesiumMap() {
         maximumLevel: 19,
       }),
     );
-    viewer.scene.backgroundColor = Color.fromCssColorString("#0a0a0a");
+    viewer.scene.backgroundColor = Color.fromCssColorString("#071218");
     viewer.scene.requestRenderMode = true;
     viewer.scene.maximumRenderTimeChange = Infinity;
-    viewer.scene.globe.baseColor = Color.fromCssColorString("#0a0a0a");
+    viewer.scene.globe.baseColor = Color.fromCssColorString("#071218");
     viewer.scene.fog.enabled = false;
 
     viewer.camera.setView({
-      destination: Cartesian3.fromDegrees(CARTAGENA.lon, CARTAGENA.lat, CARTAGENA.height),
+      destination: Cartesian3.fromDegrees(city.center.lon, city.center.lat, city.height),
       orientation: {
         heading: CesiumMath.toRadians(20),
         pitch: CesiumMath.toRadians(-45),
@@ -114,7 +112,13 @@ export default function CesiumMap() {
         if (!roadId) return;
         try {
           const road = await api.road(String(roadId));
-          setSelectedRoad(road as GeoFeature<RoadProperties>);
+          setSelection({
+            kind: "road",
+            id: road.properties.id,
+            name: road.properties.name,
+            properties: { ...road.properties },
+            geometry: road.geometry,
+          });
           viewer.scene.requestRender();
         } catch {
           /* vía no encontrada */
@@ -152,7 +156,7 @@ export default function CesiumMap() {
       sourcesRef.current = {};
       setReady(false);
     };
-  }, [setSelectedRoad, setBbox]);
+  }, [setSelection, setBbox, city]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -218,7 +222,7 @@ export default function CesiumMap() {
           entity.polygon.extrudedHeight = new ConstantProperty(Number(height) || 10);
           entity.polygon.height = new ConstantProperty(0);
           entity.polygon.outline = new ConstantProperty(true);
-          entity.polygon.outlineColor = new ConstantProperty(Color.fromCssColorString("#94a3b8"));
+          entity.polygon.outlineColor = new ConstantProperty(Color.fromCssColorString("#c9a66b"));
         } else if (entity.point) {
           entity.point.pixelSize = new ConstantProperty(12);
           entity.point.color = new ConstantProperty(BUILDING_COLOR);
@@ -232,29 +236,10 @@ export default function CesiumMap() {
         if (entity.point) {
           entity.point.pixelSize = new ConstantProperty(10);
           entity.point.color = new ConstantProperty(POI_COLOR);
-          entity.point.outlineWidth = new ConstantProperty(1);
-          entity.point.outlineColor = new ConstantProperty(Color.WHITE);
         }
       });
     });
   }, [roads, zones, buildings, pois, visibleLayers]);
-
-  useEffect(() => {
-    const ds = sourcesRef.current["roads"];
-    const viewer = viewerRef.current;
-    if (!ds) return;
-    const selId = selectedRoad?.properties?.id;
-    ds.entities.values.forEach((entity) => {
-      const id = entity.properties?.id?.getValue?.() ?? entity.properties?.id;
-      if (entity.polyline) {
-        entity.polyline.material = new ColorMaterialProperty(
-          id === selId ? ROAD_SELECTED : ROAD_COLOR,
-        );
-        entity.polyline.width = new ConstantProperty(id === selId ? 6 : 3);
-      }
-    });
-    viewer?.scene.requestRender();
-  }, [selectedRoad]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -264,32 +249,29 @@ export default function CesiumMap() {
       viewer.dataSources.remove(existing, true);
       delete sourcesRef.current["congestion"];
     }
-    const features = (impactReport?.geojson_layers?.[0]?.features ?? []) as CongestionFeature[];
-    if (!features.length) {
+    const scenario = impactReport?.geojson_layers?.[0]?.features as CongestionFeature[] | undefined;
+    const features =
+      scenario?.length
+        ? scenario
+        : (pulse?.traffic_layer.features as CongestionFeature[] | undefined);
+    if (!features?.length) {
       viewer.scene.requestRender();
       return;
     }
-    void GeoJsonDataSource.load(
-      { type: "FeatureCollection", features },
-      { clampToGround: true },
-    ).then((ds) => {
+    void GeoJsonDataSource.load({ type: "FeatureCollection", features }, { clampToGround: true }).then((ds) => {
       ds.entities.values.forEach((entity) => {
         const idx =
-          entity.properties?.congestion_index?.getValue?.() ??
-          entity.properties?.congestion_index ??
-          0.4;
+          entity.properties?.congestion_index?.getValue?.() ?? entity.properties?.congestion_index ?? 0.4;
         if (entity.polyline) {
           entity.polyline.width = new ConstantProperty(Number(idx) >= 0.85 ? 8 : 5);
-          entity.polyline.material = new ColorMaterialProperty(
-            hexToColor(congestionColor(Number(idx))),
-          );
+          entity.polyline.material = new ColorMaterialProperty(hexToColor(congestionColor(Number(idx))));
         }
       });
       viewer.dataSources.add(ds);
       sourcesRef.current["congestion"] = ds;
       viewer.scene.requestRender();
     });
-  }, [impactReport]);
+  }, [impactReport, pulse]);
 
   return (
     <div className="map-container-inner">

@@ -8,9 +8,7 @@ from math import atan2, cos, radians, sin, sqrt
 
 import networkx as nx
 
-from atlas_geo.env import GRAPHML_PATH, SEED_DIR, use_geojson_fallback
-
-ROADS_PATH = SEED_DIR / "roads.geojson"
+from atlas_geo.env import graphml_path, seed_dir, use_geojson_fallback
 
 
 def _haversine_m(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
@@ -44,10 +42,11 @@ def _coerce_edge_attrs(data: dict) -> dict:
 
 def _graph_from_seed() -> nx.Graph:
     G = nx.Graph()
-    if not ROADS_PATH.exists():
+    roads_path = seed_dir() / "roads.geojson"
+    if not roads_path.exists():
         return G
 
-    data = json.loads(ROADS_PATH.read_text(encoding="utf-8"))
+    data = json.loads(roads_path.read_text(encoding="utf-8"))
     node_index: dict[str, str] = {}
 
     def resolve_node(lon: float, lat: float) -> str:
@@ -88,9 +87,9 @@ def _graph_from_graphml() -> nx.Graph:
     try:
         import osmnx as ox
 
-        G = ox.load_graphml(str(GRAPHML_PATH))
-    except Exception:
-        G = nx.read_graphml(GRAPHML_PATH)
+        G = ox.load_graphml(str(graphml_path()))
+    except (ImportError, OSError, ValueError, KeyError):
+        G = nx.read_graphml(graphml_path())
 
     if G.is_multigraph():
         for u, v, k, data in list(G.edges(keys=True, data=True)):
@@ -127,7 +126,7 @@ def load_road_graph() -> nx.Graph:
     """Grafo vial: seed (CI) o GraphML/PostGIS en modo ciudad."""
     if use_geojson_fallback():
         return _graph_from_seed()
-    if GRAPHML_PATH.exists():
+    if graphml_path().exists():
         return _graph_from_graphml()
     return _graph_from_postgis()
 

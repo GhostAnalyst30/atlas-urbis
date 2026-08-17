@@ -1,0 +1,4 @@
+t,camera_id,road_id,car,motorcycle,bus,truck,mean_speed_kmh,congestion,vehicles_per_minute,dominant_heading
+2026-08-16T18:00:00+00:00,cam_bocagrande_01,road_bocagrande_01,42,28,5,3,24.0,0.74,78,SW
+2026-08-16T18:00:00+00:00,cam_pedro_01,road_pedro_heredia_01,61,22,8,6,31.0,0.68,97,SE
+2026-08-16T18:00:00+00:00,cam_centro_01,road_media_luna_01,18,21,2,1,19.0,0.58,42,W

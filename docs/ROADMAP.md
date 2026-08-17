@@ -1,7 +1,7 @@
 # Atlas Urbis — ROADMAP
 
 > **Plan de ejecución basado en [PLAN_3.md](PLAN_3.md).**  
-> Marca `[x]` cada tarea completada. **El orden importa:** cada capa tiene un **gate** antes de avanzar.
+> MVP Atlas + SIRA: [ADR-007](adr/ADR-007-atlas-sira-mvp.md). Marca `[x]` cada tarea completada. **El orden importa.**
 
 ---
 

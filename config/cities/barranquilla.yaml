@@ -1,0 +1,26 @@
+slug: barranquilla
+name: Barranquilla
+country: CO
+status: coming_soon
+crs: EPSG:9377
+center:
+  lat: 10.968
+  lon: -74.781
+zoom: 13
+pitch: 50
+height: 2800
+bbox:
+  min_lon: -74.90
+  min_lat: 10.90
+  max_lon: -74.72
+  max_lat: 11.05
+locale: es-CO
+osm_place: "Barranquilla, Atlántico, Colombia"
+seed_dir: data/cities/barranquilla
+graphml_path: data/cache/barranquilla_drive.graphml
+active_dimensions:
+  - mobility
+  - infrastructure
+sira:
+  synthetic_profile: urban
+  cameras: []

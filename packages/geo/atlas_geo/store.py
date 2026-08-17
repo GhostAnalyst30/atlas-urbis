@@ -6,12 +6,17 @@ import json
 from functools import lru_cache
 from typing import Any
 
-from atlas_geo.env import SEED_DIR, use_geojson_fallback
+from atlas_geo.env import seed_dir, use_geojson_fallback
 
 
 @lru_cache
 def _load_geojson(name: str) -> dict[str, Any]:
-    path = SEED_DIR / name
+    from atlas_geo.env import ROOT
+
+    path = seed_dir() / name
+    if not path.exists():
+        fallback = ROOT / "data" / "seed" / name
+        path = fallback if fallback.exists() else path
     if not path.exists():
         return {"type": "FeatureCollection", "features": []}
     return json.loads(path.read_text(encoding="utf-8"))
@@ -56,7 +61,7 @@ def get_roads_collection(
         if bbox is None:
             raise ValueError("bbox requerido en modo PostGIS")
         return postgis.roads_by_bbox(bbox, zoom)
-    fc = _load_geojson("roads.geojson")
+    fc = _enrich_roads(_load_geojson("roads.geojson"))
     return _filter_bbox(fc, bbox) if bbox else fc
 
 
@@ -107,6 +112,85 @@ def get_pois_collection(
     return _filter_bbox(fc, bbox) if bbox else fc
 
 
+def _road_class(highway: str) -> str:
+    if highway in {"motorway", "trunk", "primary"}:
+        return "principal"
+    if highway == "secondary":
+        return "secundaria"
+    if highway == "tertiary":
+        return "calle"
+    return "calle"
+
+
+def _enrich_roads(fc: dict[str, Any]) -> dict[str, Any]:
+    for feat in fc.get("features", []):
+        props = feat.setdefault("properties", {})
+        hwy = str(props.get("highway") or "tertiary")
+        props.setdefault("road_class", _road_class(hwy))
+    return fc
+
+
+def get_intersections_collection() -> dict[str, Any]:
+    from atlas_geo.graph import load_road_graph
+
+    G = load_road_graph()
+    features = []
+    for node, data in G.nodes(data=True):
+        deg = int(G.degree(node))
+        if deg < 2:
+            continue
+        lon = float(data.get("lon") or data.get("x") or 0)
+        lat = float(data.get("lat") or data.get("y") or 0)
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {
+                    "id": str(node),
+                    "degree": deg,
+                    "kind": "intersection" if deg >= 3 else "junction",
+                },
+                "geometry": {"type": "Point", "coordinates": [lon, lat]},
+            }
+        )
+    return {"type": "FeatureCollection", "features": features}
+
+
+def get_signals_collection() -> dict[str, Any]:
+    fc = get_intersections_collection()
+    signals = []
+    for feat in fc.get("features", []):
+        if int(feat["properties"].get("degree") or 0) < 3:
+            continue
+        props = dict(feat["properties"])
+        props["id"] = f"sig_{props['id']}"
+        props["kind"] = "signal"
+        signals.append({"type": "Feature", "properties": props, "geometry": feat["geometry"]})
+    return {"type": "FeatureCollection", "features": signals}
+
+
+def get_cameras_collection() -> dict[str, Any]:
+    try:
+        from atlas_city.registry import active_city
+
+        cameras = active_city().sira.cameras
+    except (ImportError, FileNotFoundError, OSError):
+        cameras = []
+    features = [
+        {
+            "type": "Feature",
+            "properties": {
+                "id": cam.id,
+                "name": cam.name,
+                "road_id": cam.road_id,
+                "kind": "camera",
+            },
+            "geometry": {"type": "Point", "coordinates": [cam.lon, cam.lat]},
+        }
+        for cam in cameras
+    ]
+    return {"type": "FeatureCollection", "features": features}
+
+
 def list_layers() -> list[dict[str, str]]:
     source = "seed" if use_geojson_fallback() else "postgis"
     return [
@@ -114,17 +198,39 @@ def list_layers() -> list[dict[str, str]]:
         {"id": "buildings", "name": "Edificios", "type": "polygon", "source": source},
         {"id": "zones", "name": "Zonas", "type": "polygon", "source": source},
         {"id": "pois", "name": "POIs", "type": "point", "source": source},
+        {"id": "intersections", "name": "Intersecciones", "type": "point", "source": "graph"},
+        {"id": "signals", "name": "Semáforos", "type": "point", "source": "derived"},
+        {"id": "cameras", "name": "Cámaras SIRA", "type": "point", "source": "city"},
     ]
 
 
 def data_source_info() -> dict[str, Any]:
     from atlas_geo.env import use_geojson_fallback as fallback
 
+    try:
+        from atlas_city.registry import active_city
+
+        city = active_city()
+        crs = city.crs
+        slug = city.slug
+        lat, lon = city.center.lat, city.center.lon
+        pitch = city.pitch
+        zoom = city.zoom
+        bbox = city.bbox.model_dump()
+        name = city.name
+    except (ImportError, FileNotFoundError, OSError, ValueError):
+        crs, slug, lat, lon = os_city_crs(), os_city_slug(), os_city_lat(), os_city_lon()
+        pitch, zoom, bbox, name = 52.0, 14.0, {}, slug
+
     return {
         "mode": "geojson_fallback" if fallback() else "postgis",
-        "crs": os_city_crs(),
-        "city": os_city_slug(),
-        "center": {"lat": os_city_lat(), "lon": os_city_lon()},
+        "crs": crs,
+        "city": slug,
+        "city_name": name,
+        "center": {"lat": lat, "lon": lon},
+        "pitch": pitch,
+        "zoom": zoom,
+        "bbox": bbox,
         "tiles": not fallback(),
     }
 
@@ -132,7 +238,12 @@ def data_source_info() -> dict[str, Any]:
 def os_city_crs() -> str:
     import os
 
-    return os.getenv("CITY_CRS", "EPSG:9377")
+    try:
+        from atlas_city.registry import active_city
+
+        return active_city().crs
+    except (ImportError, FileNotFoundError, OSError, ValueError):
+        return os.getenv("CITY_CRS", "EPSG:9377")
 
 
 def os_city_slug() -> str:
@@ -144,10 +255,20 @@ def os_city_slug() -> str:
 def os_city_lat() -> float:
     import os
 
-    return float(os.getenv("CITY_CENTER_LAT", "10.423"))
+    try:
+        from atlas_city.registry import active_city
+
+        return active_city().center.lat
+    except (ImportError, FileNotFoundError, OSError, ValueError):
+        return float(os.getenv("CITY_CENTER_LAT", "10.423"))
 
 
 def os_city_lon() -> float:
     import os
 
-    return float(os.getenv("CITY_CENTER_LON", "-75.548"))
+    try:
+        from atlas_city.registry import active_city
+
+        return active_city().center.lon
+    except (ImportError, FileNotFoundError, OSError, ValueError):
+        return float(os.getenv("CITY_CENTER_LON", "-75.548"))

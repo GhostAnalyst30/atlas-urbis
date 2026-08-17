@@ -3,6 +3,7 @@ export interface RoadProperties {
   name: string;
   highway: string;
   lanes: number;
+  road_class?: string;
   maxspeed?: number | null;
   oneway?: boolean;
   length_m?: number | null;
@@ -43,14 +44,30 @@ export interface LayersResponse {
     mode: string;
     crs: string;
     city: string;
+    city_name?: string;
     center: { lat: number; lon: number };
+    pitch?: number;
+    zoom?: number;
+    bbox?: BBox;
     tiles?: boolean;
   };
 }
 
-export type LayerId = "roads" | "buildings" | "zones" | "pois";
+export type LayerId =
+  | "buildings"
+  | "roads"
+  | "signals"
+  | "vehicles"
+  | "traffic"
+  | "transit"
+  | "cameras"
+  | "drones"
+  | "sensors"
+  | "risk"
+  | "zones"
+  | "pois";
 
-export type ViewMode = "2d" | "3d";
+export type ViewMode = "2d" | "3d" | "orbit";
 
 export interface BBox {
   minLon: number;
@@ -64,4 +81,14 @@ export interface GraphStats {
   edges: number;
   directed?: boolean;
   multigraph?: boolean;
+}
+
+export type SelectionKind = "road" | "building" | "intersection" | "vehicle" | "camera";
+
+export interface Selection {
+  kind: SelectionKind;
+  id: string;
+  name: string;
+  properties: Record<string, unknown>;
+  geometry?: GeoFeature["geometry"];
 }

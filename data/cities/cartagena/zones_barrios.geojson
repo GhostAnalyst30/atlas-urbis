@@ -1,0 +1,95 @@
+{
+  "type": "FeatureCollection",
+  "name": "barrios_cartagena_curados",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "id": "zone_centro_historico", "name": "Centro Histórico", "source": "curated" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-75.5518, 10.4285], [-75.5460, 10.4290], [-75.5435, 10.4255],
+          [-75.5438, 10.4208], [-75.5475, 10.4195], [-75.5525, 10.4220],
+          [-75.5535, 10.4255], [-75.5518, 10.4285]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "zone_getsemani", "name": "Getsemaní", "source": "curated" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-75.5475, 10.4195], [-75.5438, 10.4208], [-75.5415, 10.4180],
+          [-75.5435, 10.4155], [-75.5470, 10.4165], [-75.5475, 10.4195]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "zone_bocagrande", "name": "Bocagrande", "source": "curated" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-75.5615, 10.4070], [-75.5495, 10.4075], [-75.5480, 10.3935],
+          [-75.5520, 10.3905], [-75.5605, 10.3990], [-75.5615, 10.4070]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "zone_castillogrande", "name": "Castillogrande", "source": "curated" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-75.5515, 10.3930], [-75.5435, 10.3945], [-75.5410, 10.3875],
+          [-75.5475, 10.3855], [-75.5515, 10.3930]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "zone_manga", "name": "Manga", "source": "curated" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-75.5430, 10.4160], [-75.5320, 10.4185], [-75.5285, 10.4080],
+          [-75.5380, 10.4045], [-75.5430, 10.4160]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "zone_cabrero", "name": "El Cabrero", "source": "curated" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-75.5465, 10.4315], [-75.5385, 10.4350], [-75.5365, 10.4285],
+          [-75.5435, 10.4260], [-75.5465, 10.4315]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "zone_crespo", "name": "Crespo", "source": "curated" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-75.5360, 10.4460], [-75.5200, 10.4475], [-75.5185, 10.4350],
+          [-75.5340, 10.4330], [-75.5360, 10.4460]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "zone_laguito", "name": "El Laguito", "source": "curated" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-75.5610, 10.3995], [-75.5555, 10.3965], [-75.5575, 10.3920],
+          [-75.5625, 10.3945], [-75.5610, 10.3995]
+        ]]
+      }
+    }
+  ]
+}

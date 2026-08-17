@@ -6,9 +6,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SEED = ROOT / "seed"
-SEED.mkdir(parents=True, exist_ok=True)
+ROOT = Path(__file__).resolve().parents[2]
+LEGACY_SEED = ROOT / "data" / "seed"
+CITY_SEED = ROOT / "data" / "cities" / "cartagena"
+LEGACY_SEED.mkdir(parents=True, exist_ok=True)
+CITY_SEED.mkdir(parents=True, exist_ok=True)
 
 # Coordenadas aproximadas — centro histórico y corredores reales
 ROADS = [
@@ -117,6 +119,16 @@ ZONES = [
     },
 ]
 
+ROAD_CLASS = {
+    "motorway": "principal",
+    "trunk": "principal",
+    "primary": "principal",
+    "secondary": "secundaria",
+    "tertiary": "calle",
+    "residential": "calle",
+}
+
+
 def _square(lon: float, lat: float, d: float = 0.00018) -> list[list[list[float]]]:
     return [[
         [lon - d, lat - d],
@@ -128,9 +140,14 @@ def _square(lon: float, lat: float, d: float = 0.00018) -> list[list[list[float]
 
 
 BUILDINGS = [
-    {"id": "bld_torre_bocagrande", "name": "Torre Bocagrande", "height_m": 45, "polygon": _square(-75.554, 10.399)},
-    {"id": "bld_convention", "name": "Centro de Convenciones", "height_m": 28, "polygon": _square(-75.552, 10.401, 0.00025)},
-    {"id": "bld_clock_tower", "name": "Torre del Reloj", "height_m": 12, "polygon": _square(-75.549, 10.422, 0.00012)},
+    {"id": "bld_torre_bocagrande", "name": "Torre Bocagrande", "height_m": 45, "building_type": "comercial", "polygon": _square(-75.554, 10.399)},
+    {"id": "bld_convention", "name": "Centro de Convenciones", "height_m": 28, "building_type": "turístico", "polygon": _square(-75.552, 10.401, 0.00025)},
+    {"id": "bld_clock_tower", "name": "Torre del Reloj", "height_m": 12, "building_type": "institucional", "polygon": _square(-75.549, 10.422, 0.00012)},
+    {"id": "bld_hospital_naval", "name": "Hospital Naval", "height_m": 18, "building_type": "hospital", "polygon": _square(-75.541, 10.420, 0.00022)},
+    {"id": "bld_universidad", "name": "Campus universitario", "height_m": 16, "building_type": "educativo", "polygon": _square(-75.546, 10.419, 0.0002)},
+    {"id": "bld_residencial_getsemani", "name": "Manzana Getsemaní", "height_m": 10, "building_type": "residencial", "polygon": _square(-75.548, 10.418, 0.00016)},
+    {"id": "bld_muelle", "name": "Bodega portuaria", "height_m": 14, "building_type": "industrial", "polygon": _square(-75.537, 10.409, 0.00028)},
+    {"id": "bld_hotel_caribe", "name": "Hotel Caribe", "height_m": 32, "building_type": "turístico", "polygon": _square(-75.556, 10.400, 0.0002)},
 ]
 
 POIS = [
@@ -151,6 +168,7 @@ def roads_fc() -> dict:
                     "name": r["name"],
                     "highway": r["highway"],
                     "lanes": r["lanes"],
+                    "road_class": ROAD_CLASS.get(r["highway"], "calle"),
                 },
                 "geometry": {"type": "LineString", "coordinates": r["coords"]},
             }
@@ -183,6 +201,7 @@ def buildings_fc() -> dict:
                     "id": b["id"],
                     "name": b["name"],
                     "height_m": b["height_m"],
+                    "building_type": b.get("building_type", "residencial"),
                 },
                 "geometry": {"type": "Polygon", "coordinates": b["polygon"]},
             }
@@ -210,15 +229,18 @@ def pois_fc() -> dict:
 
 
 def main() -> None:
-    for name, data in [
+    payloads = [
         ("roads.geojson", roads_fc()),
         ("zones.geojson", zones_fc()),
         ("buildings.geojson", buildings_fc()),
         ("pois.geojson", pois_fc()),
-    ]:
-        path = SEED / name
-        path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"Wrote {path}")
+    ]
+    for folder in (CITY_SEED, LEGACY_SEED):
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, data in payloads:
+            path = folder / name
+            path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+            print(f"Wrote {path}")
 
 
 if __name__ == "__main__":

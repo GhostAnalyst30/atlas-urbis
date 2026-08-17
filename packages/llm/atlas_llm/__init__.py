@@ -1,6 +1,10 @@
-"""LLM Provider Layer — stub M0; OpenRouter adapter en M3."""
+"""LLM Provider Layer + Atlas AI grounded assistant."""
 
 from typing import Protocol
+
+from atlas_llm.assistant import answer
+
+__all__ = ["LLMProvider", "answer"]
 
 
 class LLMProvider(Protocol):

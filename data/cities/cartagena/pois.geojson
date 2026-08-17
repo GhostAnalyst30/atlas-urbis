@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi_port",
+        "name": "Puerto de Cartagena",
+        "category": "port"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.538,
+          10.408
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi_airport",
+        "name": "Aeropuerto R. Núñez",
+        "category": "transport"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.513,
+          10.442
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poi_plaza_bolivar",
+        "name": "Plaza de Bolívar",
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.551,
+          10.422
+        ]
+      }
+    }
+  ]
+}

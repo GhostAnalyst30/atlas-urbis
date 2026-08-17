@@ -3,46 +3,50 @@ import { api } from "@/lib/api";
 import { useMapStore } from "@/stores/mapStore";
 import type { LayerId } from "@/types/geo";
 
-const LAYER_LABELS: Record<LayerId, string> = {
-  roads: "Vías",
-  buildings: "Edificios",
-  zones: "Zonas",
-  pois: "POIs",
-};
+const LAYER_LABELS: Array<{ id: LayerId; label: string }> = [
+  { id: "buildings", label: "Edificios" },
+  { id: "roads", label: "Carreteras" },
+  { id: "signals", label: "Semáforos" },
+  { id: "vehicles", label: "Vehículos" },
+  { id: "traffic", label: "Tráfico" },
+  { id: "transit", label: "Transporte público" },
+  { id: "cameras", label: "Cámaras" },
+  { id: "drones", label: "Drones" },
+  { id: "sensors", label: "Sensores" },
+  { id: "risk", label: "Zonas de riesgo" },
+  { id: "zones", label: "Barrios" },
+  { id: "pois", label: "POIs" },
+];
 
 export function LayerPanel() {
   const { visibleLayers, toggleLayer } = useMapStore();
-  const { data: layersMeta } = useQuery({ queryKey: ["layers"], queryFn: api.layers });
-  const { data: graph } = useQuery({ queryKey: ["graph-stats"], queryFn: api.graphStats });
+  const { data: cities } = useQuery({ queryKey: ["cities"], queryFn: api.cities });
+  const { data: city } = useQuery({ queryKey: ["city"], queryFn: api.city });
 
   return (
     <aside className="panel panel-left">
-      <div className="panel-header">Capas</div>
+      <div className="panel-header">Capas · ciudad</div>
       <div className="panel-body">
+        <select className="city-select" value={city?.slug ?? "cartagena"} disabled>
+          {(cities?.cities ?? [{ slug: "cartagena", name: "Cartagena de Indias", status: "active" }]).map((c) => (
+            <option key={c.slug} value={c.slug} disabled={c.status !== "active"}>
+              {c.name}
+              {c.status !== "active" ? " — próximamente" : ""}
+            </option>
+          ))}
+        </select>
         <div className="layer-toggle">
-          {(Object.keys(LAYER_LABELS) as LayerId[]).map((id) => (
-            <label key={id}>
+          {LAYER_LABELS.map((layer) => (
+            <label key={layer.id}>
               <input
                 type="checkbox"
-                checked={visibleLayers[id]}
-                onChange={() => toggleLayer(id)}
+                checked={visibleLayers[layer.id]}
+                onChange={() => toggleLayer(layer.id)}
               />
-              {LAYER_LABELS[id]}
+              {layer.label}
             </label>
           ))}
         </div>
-        <hr className="divider" />
-        <p className="empty-state">
-          CRS {layersMeta?.meta.crs ?? "EPSG:9377"}
-          <br />
-          {layersMeta?.meta.tiles ? "Tiles vectoriales PostGIS" : "Seed GeoJSON"}
-          <br />
-          {layersMeta?.meta.city ?? "cartagena"}
-        </p>
-        <hr className="divider" />
-        <p className="empty-state">
-          Grafo {graph ? `${graph.nodes} nodos · ${graph.edges} aristas` : "—"}
-        </p>
       </div>
     </aside>
   );

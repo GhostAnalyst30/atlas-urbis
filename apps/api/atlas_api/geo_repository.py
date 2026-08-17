@@ -5,9 +5,12 @@ from __future__ import annotations
 from atlas_geo.store import (
     data_source_info,
     get_buildings_collection,
+    get_cameras_collection,
+    get_intersections_collection,
     get_pois_collection,
     get_road_by_id,
     get_roads_collection,
+    get_signals_collection,
     get_zones_collection,
     list_layers,
 )
@@ -15,9 +18,12 @@ from atlas_geo.store import (
 __all__ = [
     "data_source_info",
     "get_buildings_collection",
+    "get_cameras_collection",
+    "get_intersections_collection",
     "get_pois_collection",
     "get_road_by_id",
     "get_roads_collection",
+    "get_signals_collection",
     "get_zones_collection",
     "list_layers",
 ]

@@ -2,21 +2,24 @@
 
 from __future__ import annotations
 
+from atlas_geo.env import use_geojson_fallback
+from atlas_geo.graph import graph_stats
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import Response
 
 from atlas_api.geo_repository import (
     data_source_info,
     get_buildings_collection,
+    get_cameras_collection,
+    get_intersections_collection,
     get_pois_collection,
     get_road_by_id,
     get_roads_collection,
+    get_signals_collection,
     get_zones_collection,
     list_layers,
     render_tile,
 )
-from atlas_geo.env import use_geojson_fallback
-from atlas_geo.graph import graph_stats
 
 router = APIRouter(prefix="/api", tags=["geo"])
 
@@ -94,6 +97,21 @@ def list_pois(
 ):
     bbox = _bbox(min_lon, min_lat, max_lon, max_lat, required=False)
     return get_pois_collection(bbox)
+
+
+@router.get("/intersections")
+def list_intersections():
+    return get_intersections_collection()
+
+
+@router.get("/signals")
+def list_signals():
+    return get_signals_collection()
+
+
+@router.get("/cameras")
+def list_cameras():
+    return get_cameras_collection()
 
 
 @router.get("/layers")

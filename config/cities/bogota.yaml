@@ -1,0 +1,26 @@
+slug: bogota
+name: Bogotá
+country: CO
+status: coming_soon
+crs: EPSG:9377
+center:
+  lat: 4.653
+  lon: -74.083
+zoom: 12
+pitch: 48
+height: 3500
+bbox:
+  min_lon: -74.22
+  min_lat: 4.46
+  max_lon: -73.99
+  max_lat: 4.83
+locale: es-CO
+osm_place: "Bogotá, Colombia"
+seed_dir: data/cities/bogota
+graphml_path: data/cache/bogota_drive.graphml
+active_dimensions:
+  - mobility
+  - infrastructure
+sira:
+  synthetic_profile: urban
+  cameras: []

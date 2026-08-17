@@ -7,7 +7,8 @@
         "id": "road_pedro_heredia_01",
         "name": "Av. Pedro de Heredia",
         "highway": "primary",
-        "lanes": 4
+        "lanes": 4,
+        "road_class": "principal"
       },
       "geometry": {
         "type": "LineString",
@@ -37,7 +38,8 @@
         "id": "road_santander_01",
         "name": "Av. Santander",
         "highway": "primary",
-        "lanes": 3
+        "lanes": 3,
+        "road_class": "principal"
       },
       "geometry": {
         "type": "LineString",
@@ -63,7 +65,8 @@
         "id": "road_bocagrande_01",
         "name": "Av. San Martín (Bocagrande)",
         "highway": "secondary",
-        "lanes": 2
+        "lanes": 2,
+        "road_class": "secundaria"
       },
       "geometry": {
         "type": "LineString",
@@ -89,7 +92,8 @@
         "id": "road_malecon_01",
         "name": "Malecón de Bocagrande",
         "highway": "tertiary",
-        "lanes": 2
+        "lanes": 2,
+        "road_class": "calle"
       },
       "geometry": {
         "type": "LineString",
@@ -115,7 +119,8 @@
         "id": "road_media_luna_01",
         "name": "Media Luna (Centro)",
         "highway": "tertiary",
-        "lanes": 2
+        "lanes": 2,
+        "road_class": "calle"
       },
       "geometry": {
         "type": "LineString",
@@ -141,7 +146,8 @@
         "id": "road_espiritu_santo_01",
         "name": "Calle del Espíritu Santo",
         "highway": "residential",
-        "lanes": 1
+        "lanes": 1,
+        "road_class": "calle"
       },
       "geometry": {
         "type": "LineString",

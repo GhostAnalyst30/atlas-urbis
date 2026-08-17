@@ -1,7 +1,7 @@
 [project]
 name = "atlas-urbis"
 version = "0.1.0"
-description = "Motor conversacional de simulación urbana — Cartagena-first"
+description = "Atlas Urbis — gemelo digital urbano + SIRA"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",
@@ -13,6 +13,7 @@ dependencies = [
     "psycopg[binary]>=3.2.0",
     "httpx>=0.27.0",
     "python-dotenv>=1.0.0",
+    "python-multipart>=0.0.12",
     "networkx>=3.4",
     "shapely>=2.0.6",
     "pyyaml>=6.0.2",
@@ -28,10 +29,14 @@ etl = [
     "osmnx>=1.9.0",
     "geopandas>=1.0.0",
 ]
+sira-cv = [
+    "opencv-python-headless>=4.10.0",
+    "ultralytics>=8.3.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["packages", "apps/api/tests"]
-pythonpath = ["packages", "apps/api"]
+pythonpath = ["packages/schemas", "packages/geo", "packages/simulation", "packages/calibration", "packages/llm", "packages/city", "packages/sira", "packages/scenario-registry", "packages/admin-knowledge", "apps/api"]
 
 [tool.ruff]
 line-length = 100
@@ -50,5 +55,7 @@ where = [
     "packages/llm",
     "packages/scenario-registry",
     "packages/admin-knowledge",
+    "packages/city",
+    "packages/sira",
     "apps/api",
 ]

@@ -1,5 +1,8 @@
 # Atlas Urbis — Plan de Producto v3
 
+> **MVP vigente:** Atlas Urbis (gemelo + what-if + Atlas AI) + SIRA (pulso de movilidad).  
+> Ciudad como plugin: [ADR-007](adr/ADR-007-atlas-sira-mvp.md). Cartagena es el primer `config/cities/*.yaml`.
+
 ## Motor Conversacional de Simulación Urbana — Incremental y Validado por Datos
 
 > **Documento maestro para implementación.**  
